@@ -55,6 +55,7 @@ with cronometro("Carregar modelo YOLO", {}):
 # Função principal
 # ============================================================
 def traduz_manga(input_image_path: str, output_image_path: str):
+    inicio_requisicao = time.perf_counter()
     tempos = {} #tempo de cada etapa desta requisicao
 
     # Lê imagem
@@ -121,4 +122,5 @@ def traduz_manga(input_image_path: str, output_image_path: str):
     resumo = ["===== Tempo por etapa ====="]
     resumo += [f"{nome:<35} {t:7.2f}s" for nome, t in tempos.items()]
     resumo.append(f"{'TOTAL':<35} {sum(tempos.values()):7.2f}s")
+    resumo.append(f"{'TEMPO TOTAL DA REQUISICAO':<35} {time.perf_counter() - inicio_requisicao:7.2f}s")
     print("\n".join(resumo), flush=True)
