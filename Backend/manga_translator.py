@@ -28,7 +28,7 @@ else:
 # Caminhos seguros
 # ============================================================
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "weight", "best_lote12.pt") #modelo v1 (classes ENG e JP)
+MODEL_PATH = os.path.join(BASE_DIR, "weight", "best.pt") #modelo v1 (classes ENG e JP)
 font_path = os.path.join(BASE_DIR, "font", "KOMIKAX_.ttf")
 
 # ============================================================
